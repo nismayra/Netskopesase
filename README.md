@@ -75,4 +75,4 @@ Here are the following steps to be done before executing the terraform plans.
 
 ## Guides
 
-- [Deploy five BWAN gateways with Terraform](docs/guides/multi-gateway-deployment.md) – step-by-step instructions for scaling the sample configuration in this repository to multiple gateways, including reusable Terraform snippets and `terraform.tfvars` examples.
+- [Deploy five BWAN gateways with Terraform](docs/guides/multi-gateway-deployment.md) – step-by-step instructions for scaling the sample configuration in this repository to multiple gateways, including reusable Terraform snippets and `terraform.tfvars` examples. Clone the accompanying [five-gateway example](examples/five-gateways/) to get started quickly.

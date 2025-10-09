@@ -1,0 +1,75 @@
+management_url   = "https://acme01.api.infiot.net"
+management_token = "<redacted-api-token>"
+
+gateways = {
+  hub01 = {
+    name              = "001-terraform"
+    model             = "iXVirtual"
+    role              = "hub"
+    site              = "site-001"
+    policy_name       = "aws-ph-policy"
+    wan_ip            = "172.15.1.1"
+    wan_mask          = "255.255.255.0"
+    wan_gateway       = "172.15.1.254"
+    bgp_neighbor      = "169.254.1.2"
+    bgp_remote_as     = 64512
+    static_route_cidr = "54.54.54.100/32"
+    static_route_nhop = "192.168.31.2"
+  }
+  hub02 = {
+    name              = "002-terraform"
+    model             = "iXVirtual"
+    role              = "hub"
+    site              = "site-002"
+    policy_name       = "aws-ph-policy"
+    wan_ip            = "172.15.2.1"
+    wan_mask          = "255.255.255.0"
+    wan_gateway       = "172.15.2.254"
+    bgp_neighbor      = "169.254.2.2"
+    bgp_remote_as     = 64512
+    static_route_cidr = "54.54.54.101/32"
+    static_route_nhop = "192.168.32.2"
+  }
+  hub03 = {
+    name              = "003-terraform"
+    model             = "iXVirtual"
+    role              = "hub"
+    site              = "site-003"
+    policy_name       = "aws-ph-policy"
+    wan_ip            = "172.15.3.1"
+    wan_mask          = "255.255.255.0"
+    wan_gateway       = "172.15.3.254"
+    bgp_neighbor      = "169.254.3.2"
+    bgp_remote_as     = 64512
+    static_route_cidr = "54.54.54.102/32"
+    static_route_nhop = "192.168.33.2"
+  }
+  hub04 = {
+    name              = "004-terraform"
+    model             = "iXVirtual"
+    role              = "hub"
+    site              = "site-004"
+    policy_name       = "aws-ph-policy"
+    wan_ip            = "172.15.4.1"
+    wan_mask          = "255.255.255.0"
+    wan_gateway       = "172.15.4.254"
+    bgp_neighbor      = "169.254.4.2"
+    bgp_remote_as     = 64512
+    static_route_cidr = "54.54.54.103/32"
+    static_route_nhop = "192.168.34.2"
+  }
+  hub05 = {
+    name              = "005-terraform"
+    model             = "iXVirtual"
+    role              = "hub"
+    site              = "site-005"
+    policy_name       = "aws-ph-policy"
+    wan_ip            = "172.15.5.1"
+    wan_mask          = "255.255.255.0"
+    wan_gateway       = "172.15.5.254"
+    bgp_neighbor      = "169.254.5.2"
+    bgp_remote_as     = 64512
+    static_route_cidr = "54.54.54.104/32"
+    static_route_nhop = "192.168.35.2"
+  }
+}

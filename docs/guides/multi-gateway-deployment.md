@@ -40,7 +40,7 @@ You can extend or customize these structures by editing the variable definitions
 
 ## 4. Author Terraform Configuration Files
 
-Create a dedicated working directory (for example `deploy-five-gateways/`) and add the following files. Each code sample comes from this repository's `examples` folder and resource documentation, refactored for multiple gateways.
+Copy the ready-to-use Terraform configuration from [`examples/five-gateways/`](../../examples/five-gateways/) into a new working directory (for example `deploy-five-gateways/`). The snippets below are identical to the files in that example so you can either reuse them directly or tailor them in place.
 
 ### 4.1 `versions.tf`
 
@@ -62,8 +62,8 @@ If you are **not** using environment variables, configure credentials in the pro
 
 ```hcl
 provider "netskopebwan" {
-  management_url   = "https://acme01.api.infiot.net"
-  management_token = "<redacted-api-token>"
+  management_url   = var.management_url == "" ? null : var.management_url
+  management_token = var.management_token == "" ? null : var.management_token
 }
 ```
 
@@ -71,9 +71,22 @@ When environment variables are set, this block can be empty (`provider "netskope
 
 ### 4.3 `variables.tf`
 
-Define the metadata for each gateway. You can keep sensitive details (such as IP addresses) in a separate `terraform.tfvars` file.
+Declare optional variables for the management API credentials (which default to environment variables when left blank) and define the metadata for each gateway. You can keep sensitive details (such as IP addresses) in a separate `terraform.tfvars` file.
 
 ```hcl
+variable "management_url" {
+  description = "Netskope Borderless SD-WAN API endpoint (https://<tenant>.api.infiot.net). Leave blank to read NS_SDWAN_MGMT_URL."
+  type        = string
+  default     = ""
+}
+
+variable "management_token" {
+  description = "API token with permissions to manage gateways. Leave blank to read NS_SDWAN_MGMT_TOKEN."
+  type        = string
+  sensitive   = true
+  default     = ""
+}
+
 variable "gateways" {
   description = "Map of gateway definitions keyed by short name"
   type = map(object({
@@ -216,6 +229,15 @@ resource "netskopebwan_gateway_activate" "token" {
   for_each = var.gateways
 
   gateway_id = netskopebwan_gateway.this[each.key].id
+}
+
+output "activation_tokens" {
+  description = "Activation tokens per gateway"
+  value = {
+    for key, resource in netskopebwan_gateway_activate.token :
+    key => resource.activation_token
+  }
+  sensitive = true
 }
 ```
 
