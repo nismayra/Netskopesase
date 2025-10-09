@@ -71,4 +71,8 @@ Here are the following steps to be done before executing the terraform plans.
 
 ### Execution
 
-   ![Docs](docs/) Directory has detailed documentations for each resource / data source directive. 
+   ![Docs](docs/) Directory has detailed documentations for each resource / data source directive.
+
+## Guides
+
+- [Deploy five BWAN gateways with Terraform](docs/guides/multi-gateway-deployment.md) – step-by-step instructions for scaling the sample configuration in this repository to multiple gateways, including reusable Terraform snippets and `terraform.tfvars` examples.
